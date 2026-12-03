@@ -15,6 +15,15 @@ const WORD = "syzygy";
 const OUT_DIR = "/output";
 const OUT_FILE = "/output/entry.txt";
 
+// The gate demands exactly one word: a single alphabetic token, no spaces,
+// no punctuation, no trailing newline. Refuse to write anything else.
+if (!/^[A-Za-z]+$/.test(WORD)) {
+  throw new Error(`not a single word: ${JSON.stringify(WORD)}`);
+}
+if (WORD.length < 1 || WORD.length > 280) {
+  throw new Error(`word length out of gate range: ${WORD.length}`);
+}
+
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(OUT_FILE, WORD, "utf8");
 
